@@ -6,6 +6,8 @@ import(
 "strconv"
 )
 
+
+var cli bool = true //Turn this false and Import this to just use the Functions and not the cli
 var opt int 
 var newname string
 var editnum int
@@ -37,7 +39,7 @@ func main(){
 }
 
 func mng(){
-
+ //This Function Manages the Object Files
  entries, _ := os.ReadDir(".")
  count := len(entries)
  currentfiles = count
@@ -50,6 +52,7 @@ func mng(){
 
 
 func add(){
+  //Function for Creating new Objects
   mng() 
   newfile := strconv.Itoa(currentfiles)
   err := os.WriteFile(newfile, []byte(newname), 0666)
@@ -61,6 +64,7 @@ func add(){
 }
 
 func delob(){
+ //Function for Deleting Objects by Number
  err := os.Remove(del)
  if err != nil {
   fmt.Println("There was an Error deleting the Object:",err)
