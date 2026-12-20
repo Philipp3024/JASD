@@ -6,7 +6,7 @@ import(
 "strconv"
 )
 
-
+var limit int = 32767 // Object Limit, you are free to change it but it is not recommended
 var cli bool = true //Turn the cli on and off to implement this as an Import.
 var opt int 
 var newname string
@@ -35,9 +35,7 @@ func main(){
   fmt.Scan(&del)
   delob()
   }
- }
-
- else {
+ }else {
  fmt.Println("In Progress.")
 	
 }
@@ -52,7 +50,7 @@ func mng(){
  count := len(entries)
  currentfiles = count
 
- if currentfiles > 32767{ //Enforcing the Object Limit, you are free to change it but it is not recommended
+ if currentfiles > limit{ //Enforcing the Object Limit
  fmt.Println("You have reached the limit of this Database you need to create a new one.")
  os.Exit(1)
  }
@@ -84,12 +82,12 @@ func delob(){
 }
 
 
-func edit(){
+//func edit(){
 
 
 
 	
-}
+//}
 
 
 
